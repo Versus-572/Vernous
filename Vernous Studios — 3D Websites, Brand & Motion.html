@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Vernous Studios — 3D Websites, Brand &amp; Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efeadd;--ink:#0b0b0b;--lime:#c8ff00;--red:#ff3d00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0b;--ink:#efeadd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0b0b;--ink:#efeadd;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.55 "Space Mono",ui-monospace,monospace;overflow-x:hidden}
+h1,h2,.big,.price{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+a{color:inherit}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;background:var(--bg);border-bottom:2px solid var(--ink)}
+.logo{font:400 22px Anton,Impact,sans-serif;letter-spacing:.05em;text-decoration:none}
+.logo b{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:7px;transition:transform .6s}.logo:hover b{transform:rotate(180deg)}
+nav{display:flex;gap:14px;align-items:center}
+nav a{text-decoration:none;font-size:11px;text-transform:uppercase;font-weight:700;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover::after,nav a.act::after{transform:scaleX(1)}
+nav .cta{background:var(--lime);color:#0b0b0b;padding:7px 10px;border:2px solid #0b0b0b}nav .cta::after{display:none}
+.page{display:none;padding:96px 18px 50px;min-height:100vh}.page.on{display:block}
+.lbl{font-size:12px;text-transform:uppercase;font-weight:700;margin-bottom:18px}
+.hero{position:relative;min-height:calc(100vh - 150px);display:flex;flex-direction:column;justify-content:center}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero>*:not(canvas){position:relative;z-index:1}
+h1{font-size:clamp(46px,12.5vw,200px)}
+.hero p{max-width:400px;margin:22px 0}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0 .08em}
+.w i{display:inline-block;font-style:normal;transform:translateY(112%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.v .w i,.w.v i{transform:none}
+.w i.hl{background:var(--lime);color:#0b0b0b;padding:0 .1em}
+.r{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.r.v{opacity:1;transform:none}
+.btn{display:inline-block;background:var(--lime);color:#0b0b0b;border:2px solid #0b0b0b;padding:14px 20px;font:700 13px "Space Mono",monospace;text-transform:uppercase;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s;cursor:pointer;margin:0 10px 12px 0}
+.btn:hover{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}.btn.alt{background:var(--bg);color:var(--ink);border-color:var(--ink)}
+.mq{overflow:hidden;border-block:2px solid #0b0b0b;background:var(--red);color:#0b0b0b;white-space:nowrap;margin:40px -18px}
+.mq div{display:inline-block;padding:12px 0;font:400 30px Anton,Impact,sans-serif;text-transform:uppercase;animation:mq 24s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.svc{display:grid;grid-template-columns:44px 1fr;gap:10px;border-top:2px solid var(--ink);padding:22px 0;text-decoration:none;transition:background .3s,padding .3s,color .3s}
+.svc:last-of-type{border-bottom:2px solid var(--ink)}
+.svc:hover{background:var(--lime);color:#0b0b0b;padding-left:14px}
+.svc h2{font-size:clamp(32px,7.5vw,92px)}.svc p{max-width:520px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:40px}
+.card{border:2px solid var(--ink);padding:22px;box-shadow:8px 8px 0 var(--ink);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--ink)}
+.card.f{background:var(--lime);color:#0b0b0b}
+.price{font-size:64px;margin:10px 0}.card ul{list-style:none;padding:0;margin:14px 0 22px}.card li::before{content:"→ "}
+.big-cta{display:block;background:var(--lime);color:#0b0b0b;text-decoration:none;padding:44px 18px;margin:70px -18px 0;border-block:2px solid #0b0b0b;overflow:hidden}
+.big-cta h2{font-size:clamp(40px,10vw,150px)}
+.big-cta:hover h2{transform:translateX(14px)}.big-cta h2{transition:transform .4s}
+p.lead{font-size:clamp(16px,2.4vw,22px);max-width:760px;margin:26px 0 0}
+input,select,textarea{width:100%;background:transparent;color:var(--ink);border:2px solid var(--ink);padding:12px;font:400 14px "Space Mono",monospace;margin-bottom:12px;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:none;background:var(--lime);color:#0b0b0b}
+footer{border-top:2px solid var(--ink);padding:26px 18px 30px;overflow:hidden}
+.fb{font:400 21vw/.8 Anton,Impact,sans-serif;text-transform:uppercase;margin:20px 0 14px}
+footer small{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.wk{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,5vw,60px);align-items:center;border-top:2px solid var(--ink);padding:40px 0;margin-top:40px}
+.wk h2{font-size:clamp(34px,6vw,80px);margin:10px 0 14px}
+.stage3{perspective:900px;display:grid;place-items:center;background:#0b0b0b;border:2px solid var(--ink);min-height:360px;overflow:hidden;position:relative}
+.stage3::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,transparent 1px 40px)}
+.cd{position:relative;width:170px;height:272px;transform-style:preserve-3d;animation:flip 7s cubic-bezier(.65,0,.35,1) infinite}
+.stage3:hover .cd{animation-play-state:paused}
+.cd i{position:absolute;inset:0;border-radius:14px;border:1.5px solid #c9cbce88;backface-visibility:hidden;background:repeating-linear-gradient(45deg,#ffffff0e 0 3px,transparent 3px 6px),linear-gradient(160deg,#2a2c2f,#0c0d0e);display:grid;place-items:center;font:400 20px "Space Mono",monospace;letter-spacing:.3em;color:#e4e5e7;font-style:normal}
+.cd i::after{content:"";position:absolute;top:0;bottom:0;right:10%;width:5px;border-left:2px solid #e5482f}
+.cd i+i{transform:rotateY(180deg)}
+@keyframes flip{0%,15%{transform:rotateY(-20deg)}50%,65%{transform:rotateY(160deg)}100%{transform:rotateY(340deg)}}
+.tags span{display:inline-block;border:2px solid var(--ink);padding:3px 9px;margin:0 6px 8px 0;font-size:12px;text-transform:uppercase;font-weight:700;transition:background .2s}
+.tags span:hover{background:var(--lime);color:#0b0b0b}
+@media (max-width:760px){.wk{grid-template-columns:1fr}}
+.wipe{position:fixed;inset:0;z-index:100;pointer-events:none}.wipe div{position:absolute;inset:0;transform:translateY(100%)}
+.wipe.in div{transform:none;transition:transform .55s cubic-bezier(.76,0,.24,1)}.wipe.in div+div{transition-delay:.1s}
+.wipe.out div{transform:translateY(-100%);transition:transform .55s cubic-bezier(.76,0,.24,1)}.wipe.out div:first-child{transition-delay:.1s}
+.cur{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid #fff;border-radius:50%;mix-blend-mode:difference;pointer-events:none;z-index:200;transition:width .2s,height .2s,margin .2s,background .2s}
+.cur.h{width:56px;height:56px;margin:-28px 0 0 -28px;background:#fff}
+@media (pointer:coarse){.cur{display:none}}
+@media (max-width:520px){nav{gap:8px}nav a{font-size:9.5px}.logo{font-size:16px}.logo b{margin-right:4px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w i{transform:none}.r{opacity:1;transform:none}}
+</style></head><body>
+<header><a class="logo" href="#home"><b></b>VERNOUS</a><nav><a href="#work" data-p="work">Work</a><a href="#services" data-p="services">Services</a><a href="#plans" data-p="plans">Plans</a><a href="#about" data-p="about">About</a><a class="cta" href="#contact" data-p="contact">Start</a></nav></header>
+<main>
+<section class="page" data-page="home"><div class="hero"><canvas id="gl"></canvas><div class="lbl">/ 3D websites · brand · motion</div><h1 data-split>*DIGITAL* EXPERIENCES THAT COMMAND *ATTENTION.*</h1><p class="r">Premium websites, brand identities and interactive experiences for businesses that refuse to look like everyone else.</p><div class="r"><a class="btn" href="#contact">Start a project</a><a class="btn alt" href="#plans">See plans</a></div></div>
+<div class="mq"><div>3D Websites + Brand Identity + Motion Graphics + 3D Ads + </div></div>
+<div class="lbl">/ What we do</div>
+<a class="svc r" href="#services"><span>01</span><h2>3D Websites →</h2></a><a class="svc r" href="#services"><span>02</span><h2>Premium Design →</h2></a><a class="svc r" href="#services"><span>03</span><h2>Brand Identity →</h2></a><a class="svc r" href="#work"><span>04</span><h2>Our Work →</h2></a>
+<a class="big-cta" href="#contact"><h2 data-split>Got a project? Let’s make noise →</h2></a></section>
+
+<section class="page" data-page="work"><div class="lbl">/ Selected work</div><h1 data-split>OUR *WORK.*</h1><p class="lead r">Interactive builds where the page itself is the product.</p>
+<div class="wk r"><div class="stage3"><div class="cd"><i>AAROH</i><i>SCAN</i></div></div><div><div class="lbl">01 / Interactive portfolio</div><h2>AAROH × Vipashchit Sunil</h2><p>A personal portfolio for the CMO of Shygon, built around a carbon-weave business card that flips as you scroll and opens a digital profile.</p><div class="tags" style="margin:18px 0"><span>Scroll-driven 3D card</span><span>Intro loader</span><span>Animated SVG scenes</span><span>Editorial layout</span></div><a class="btn" href="https://claude.ai/artifact/LnX5ojVHQSkMfAT4GFsH2p" target="_blank" rel="noopener">View live →</a></div></div>
+<a class="big-cta" href="#contact"><h2>Want yours? →</h2></a></section>
+
+<section class="page" data-page="services"><div class="lbl">/ Services</div><h1 data-split>WHAT WE *MAKE.*</h1><p class="lead r">Everything is built custom. No templates, no page-builder shortcuts.</p><div style="height:44px"></div>
+<div class="svc r"><span>01</span><div><h2>3D Website Development</h2><p>Immersive Three.js experiences built for performance and storytelling.</p></div></div>
+<div class="svc r"><span>02</span><div><h2>Premium Website Design</h2><p>Sharp, minimal layouts with exceptional typography and whitespace.</p></div></div>
+<div class="svc r"><span>03</span><div><h2>Brand Identity</h2><p>From strategy to visual systems, we define how you show up.</p></div></div>
+<div class="svc r"><span>04</span><div><h2>Motion Graphics</h2><p>Logo reveals, social loops and short explainers that move.</p></div></div>
+<div class="svc r"><span>05</span><div><h2>3D Ads &amp; Brand Animation</h2><p>Product renders and animated spots for your campaigns.</p></div></div>
+<a class="big-cta" href="#plans"><h2>See the plans →</h2></a></section>
+
+<section class="page" data-page="plans"><div class="lbl">/ Plans &amp; quotation</div><h1 data-split>PICK A *PLAN.*</h1><p class="lead r">Choose a package or ask for a custom quote. Quotes and payments are coordinated on WhatsApp.</p>
+<div class="grid">
+<div class="card r"><div class="lbl">Starter</div><div class="price">$5,000</div><p>For small businesses and startups</p><ul><li>3-page website</li><li>Brand identity</li><li>2 weeks delivery</li></ul><a class="btn" data-wa="Hi Vernous Studios, I’m interested in the Starter plan ($5,000). Please send me a quotation.">Request quote</a></div>
+<div class="card f r"><div class="lbl">Professional</div><div class="price">$15,000</div><p>For growing businesses</p><ul><li>5-page website</li><li>3D elements</li><li>Brand animations</li><li>1 month delivery</li></ul><a class="btn alt" style="color:#0b0b0b;border-color:#0b0b0b;background:#efeadd" data-wa="Hi Vernous Studios, I’m interested in the Professional plan ($15,000). Please send me a quotation.">Request quote</a></div>
+<div class="card r"><div class="lbl">Enterprise</div><div class="price">$35,000+</div><p>For large-scale enterprises</p><ul><li>Custom scope</li><li>Interactive experiences</li><li>Motion graphics</li><li>Ongoing support</li></ul><a class="btn" data-wa="Hi Vernous Studios, I’m interested in the Enterprise plan ($35,000+). Please send me a quotation.">Request quote</a></div></div></section>
+
+<section class="page" data-page="about"><div class="lbl">/ About</div><h1 data-split>SMALL STUDIO. *LOUD* WORK.</h1><p class="lead r">Vernous Studios builds websites, brands and motion for businesses that don’t want to look like everyone else. We start with a point of view, then build it in real code.</p><div style="height:44px"></div>
+<div class="svc r"><span>01</span><div><h2>Point of view first</h2><p>A site without an opinion is wallpaper. We decide what you stand for before we open a design tool.</p></div></div>
+<div class="svc r"><span>02</span><div><h2>Built, not assembled</h2><p>Custom code with hand-tuned 3D and motion. No theme marketplace.</p></div></div>
+<div class="svc r"><span>03</span><div><h2>Fast or it doesn’t ship</h2><p>Heavy visuals still have to load on a mid-range phone. We test for that.</p></div></div>
+<a class="big-cta" href="#contact"><h2>Work with us →</h2></a></section>
+
+<section class="page" data-page="contact"><div class="lbl">/ Contact</div><h1 data-split>START A *PROJECT.*</h1><div style="height:34px"></div>
+<div class="r"><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp us</a><a class="btn alt" id="em">Email us</a></div>
+<div class="r" style="max-width:560px;margin-top:30px"><div class="lbl">/ Or send a quick brief to WhatsApp</div>
+<input id="n" placeholder="Your name"><select id="t"><option>3D website</option><option>Website design</option><option>Brand identity</option><option>Motion / 3D ads</option></select><select id="b"><option>$5,000</option><option>$15,000</option><option>$35,000+</option><option>Not sure yet</option></select><textarea id="d" rows="4" placeholder="Tell us about the project"></textarea><a class="btn" id="send">Send brief</a></div></section>
+</main>
+<footer><div class="fb">Vernous</div><small><span>© 2026 Vernous Studios. All rights reserved.</span><span><a href="#work">Work</a> · <a href="#services">Services</a> · <a href="#plans">Plans</a> · <a href="#about">About</a> · <a href="#contact">Contact</a></span></small></footer>
+<div class="wipe"><div style="background:#c8ff00"></div><div style="background:#0b0b0b"></div></div><div class="cur"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// TODO: replace these two placeholders with the real contact details
+var WA="15550000000",EMAIL="hello@yourdomain.com";
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+function link(m){return"https://wa.me/"+WA+"?text="+encodeURIComponent(m)}
+$$("[data-wa]").forEach(function(a){a.href=link(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+$("#wa").href=link("Hi Vernous Studios, I’d like to start a project.");$("#wa").target="_blank";$("#wa").rel="noopener";
+$("#em").href="mailto:"+EMAIL;$("#em").textContent=EMAIL;
+$("#send").onclick=function(){var v=function(i){return $("#"+i).value.trim()};
+open(link("Hi Vernous Studios, I’m "+(v("n")||"(name)")+". Project: "+v("t")+". Budget: "+v("b")+". "+v("d")),"_blank","noopener")};
+$$("[data-split]").forEach(function(e){e.innerHTML=e.textContent.split(" ").map(function(w,i){var h=w[0]==="*";return'<span class="w"><i'+(h?' class="hl"':"")+' style="transition-delay:'+i*70+'ms">'+w.replace(/\*/g,"")+"</i></span>"}).join(" ")});
+$$(".mq div").forEach(function(d){d.innerHTML=d.innerHTML.repeat(2)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setTimeout(function(){e.target.classList.add("v")},60)})},{threshold:.1});
+$$(".r,[data-split]").forEach(function(e){io.observe(e)});
+var pages=$$(".page"),cur=null,busy=false,wipe=$(".wipe");
+function name(){var h=location.hash.slice(1);return[].some.call(pages,function(p){return p.dataset.page===h})?h:"home"}
+function show(n){pages.forEach(function(p){var on=p.dataset.page===n;if(on)p.querySelectorAll(".v").forEach(function(e){e.classList.remove("v")});p.classList.toggle("on",on)});
+$$("nav a").forEach(function(a){a.classList.toggle("act",a.dataset.p===n)});scrollTo(0,0);cur=n;if(n==="home")rs()}
+function go(){var n=name();if(busy||n===cur)return;if(cur===null){show(n);return}
+busy=true;wipe.className="wipe in";setTimeout(function(){show(name());wipe.className="wipe out";setTimeout(function(){wipe.className="wipe";busy=false;go()},750)},700)}
+addEventListener("hashchange",go);
+// 3D hero
+var T=window.THREE,R,sc,cam,knot,ring,mx=0,my=0,cx=0,cy=0,tx=0,ty=0,qx=0,qy=0,c=$(".cur");
+function init3(){if(!T)return;R=new T.WebGLRenderer({canvas:$("#gl"),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+sc=new T.Scene();cam=new T.PerspectiveCamera(45,1,.1,100);cam.position.z=6;
+var g=new T.TorusKnotGeometry(1.5,.5,180,28,2,3);knot=new T.Group();
+knot.add(new T.Mesh(g,new T.MeshStandardMaterial({color:0xff3d00,flatShading:true,roughness:.5,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));
+knot.add(new T.Mesh(g,new T.MeshBasicMaterial({color:0x0b0b0b,wireframe:true})));sc.add(knot);
+ring=new T.Group();var bg=new T.BoxGeometry(.18,.18,.18),bm=new T.MeshBasicMaterial({color:0xc8ff00});
+for(var i=0;i<26;i++){var m=new T.Mesh(bg,bm),a=i/26*6.283,r=3+Math.random()*1.3;m.position.set(Math.cos(a)*r,(Math.random()-.5)*3,Math.sin(a)*r);ring.add(m)}
+sc.add(ring);var l=new T.DirectionalLight(0xffffff,1.3);l.position.set(3,4,5);sc.add(l,new T.AmbientLight(0xffffff,.55));
+addEventListener("resize",rs)}
+function rs(){var h=$(".hero");if(!R||!h||!h.clientWidth)return;var w=h.clientWidth,hh=h.clientHeight,a=w/hh;R.setSize(w,hh,false);cam.aspect=a;cam.updateProjectionMatrix();
+knot.scale.setScalar(Math.min(1,a*.85));knot.position.set(a>1?a*1.05:0,a>1?0:-1.1,0);ring.position.copy(knot.position)}
+addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;tx=e.clientX;ty=e.clientY});
+document.addEventListener("pointerover",function(e){c.classList.toggle("h",!!(e.target.closest&&e.target.closest("a,button,.svc,.card,select,input,textarea")))});
+function loop(t){requestAnimationFrame(loop);cx+=(mx-cx)*.08;cy+=(my-cy)*.08;qx+=(tx-qx)*.2;qy+=(ty-qy)*.2;c.style.transform="translate("+qx+"px,"+qy+"px)";
+if(cur==="home"&&R){knot.rotation.x=t*.0003+cy*.7;knot.rotation.y=t*.0005+cx*1.1;ring.rotation.y=-t*.0002+cx;R.render(sc,cam)}}
+init3();go();requestAnimationFrame(loop);
+</script></body></html>
